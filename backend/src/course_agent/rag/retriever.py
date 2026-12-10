@@ -95,36 +95,75 @@ def local_model(repo: str) -> str:
 
 
 class BgeRetriever:
-    name = "bge-m3+reranker"
+    """bge-m3 稠密 + 稀疏混合召回；rerank=True 时再用 bge-reranker-v2-m3 重排。
 
-    def __init__(self, chunks: list[Chunk]):
-        from FlagEmbedding import BGEM3FlagModel, FlagReranker
+    实测（本人笔记本 CPU）：混合召回一次约 0.2 秒；加重排一次约 15 秒，对话里等不起，
+    所以默认不重排，RAG_RERANK=1 时打开（做检索对比实验用）。
+    """
+
+    def __init__(self, chunks: list[Chunk], rerank: bool = False):
+        from FlagEmbedding import BGEM3FlagModel
 
         self.chunks = chunks
+        self.name = "bge-m3+reranker" if rerank else "bge-m3"
         self.model = BGEM3FlagModel(local_model("BAAI/bge-m3"), use_fp16=False)
-        self.reranker = FlagReranker(local_model("BAAI/bge-reranker-v2-m3"), use_fp16=False)
-        enc = self.model.encode([c.text for c in chunks], return_dense=True, return_sparse=True)
-        self.dense = enc["dense_vecs"]
-        self.sparse = enc["lexical_weights"]
+        self.reranker = None
+        if rerank:
+            from FlagEmbedding import FlagReranker
+
+            self.reranker = FlagReranker(local_model("BAAI/bge-reranker-v2-m3"), use_fp16=False)
+        self.dense, self.sparse = self._encode_chunks(chunks)
+
+    def _encode_chunks(self, chunks: list[Chunk]):
+        """片段向量算一次就存到 data/index/，原文不变下次直接读（CPU 上现算要一分多钟）。"""
+        import hashlib
+        import pickle
+
+        texts = [c.text for c in chunks]
+        key = hashlib.sha1("\x00".join(texts).encode("utf-8")).hexdigest()[:16]
+        cache = DATA_DIR / "index" / f"bge-m3-{key}.pkl"
+        if cache.exists():
+            with cache.open("rb") as f:
+                d = pickle.load(f)  # 自己生成的本地文件
+            return d["dense"], d["sparse"]
+        enc = self.model.encode(texts, batch_size=16, max_length=512, return_dense=True, return_sparse=True)
+        dense = enc["dense_vecs"]
+        sparse = [{k: float(v) for k, v in w.items()} for w in enc["lexical_weights"]]
+        cache.parent.mkdir(parents=True, exist_ok=True)
+        with cache.open("wb") as f:
+            pickle.dump({"dense": dense, "sparse": sparse}, f)
+        return dense, sparse
 
     def search(self, query: str, k: int = 4) -> list[tuple[Chunk, float]]:
-        q = self.model.encode([query], return_dense=True, return_sparse=True)
+        q = self.model.encode([query], max_length=512, return_dense=True, return_sparse=True)
         dense = self.dense @ q["dense_vecs"][0]
         sparse = [self.model.compute_lexical_matching_score(q["lexical_weights"][0], s) for s in self.sparse]
         hybrid = [0.7 * d + 0.3 * s for d, s in zip(dense, sparse)]
+        if self.reranker is None:
+            top = sorted(range(len(hybrid)), key=lambda i: -hybrid[i])[:k]
+            return [(self.chunks[i], float(hybrid[i])) for i in top]
         top = sorted(range(len(hybrid)), key=lambda i: -hybrid[i])[:20]
         scores = self.reranker.compute_score([[query, self.chunks[i].text] for i in top], normalize=True)
         ranked = sorted(zip(top, scores), key=lambda t: -t[1])[:k]
         return [(self.chunks[i], float(s)) for i, s in ranked]
 
 
-@lru_cache(maxsize=4)
+_LOCK = __import__("threading").Lock()
+
+
 def get_retriever(program: str = "计算机科学与技术", grade: int = 2023):
+    """加锁：启动时后台在加载，这时来的提问等它加载完，不再重复加载一份。"""
+    with _LOCK:
+        return _get_retriever(program, grade)
+
+
+@lru_cache(maxsize=4)
+def _get_retriever(program: str, grade: int):
     chunks = load_chunks(program, grade)
     if os.getenv("RAG_BACKEND", "bge").lower() == "bge":
         try:
-            r = BgeRetriever(chunks)
-            log.info("检索：bge-m3 + 重排")
+            r = BgeRetriever(chunks, rerank=os.getenv("RAG_RERANK", "0") == "1")
+            log.info("检索：%s", r.name)
             return r
         except Exception as e:  # noqa: BLE001
             log.warning("向量检索不可用（%s），改用 BM25", e)

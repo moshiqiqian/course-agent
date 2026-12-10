@@ -12,3 +12,9 @@ __pycache__/
 node_modules/
 frontend/dist/
 *.log
+
+# 个人选课记录（只在本机）
+mydata/
+*.yaml.bak
+*.yaml.tmp
+backend/data/index/

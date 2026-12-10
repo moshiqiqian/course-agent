@@ -29,6 +29,16 @@
               <PlanBoard :plan="b.data" />
               <el-button type="primary" plain class="mt" @click="applyPlan(b.data.preference)">应用到四年规划</el-button>
             </template>
+            <ChangeCard v-else-if="b.type === 'change_proposal'" :proposal="b" />
+            <el-table v-else-if="b.type === 'change_list'" :data="[...b.program_changes.map((e) => ({ ...e, book: '专业变更' })), ...b.ledger.map((e) => ({ ...e, book: '个人记录' }))]"
+              border size="small" empty-text="还没有记录">
+              <el-table-column prop="book" label="账本" width="90" />
+              <el-table-column prop="id" label="编号" width="80" />
+              <el-table-column prop="op_label" label="类型" width="100" />
+              <el-table-column prop="summary" label="内容" min-width="220" />
+              <el-table-column prop="status" label="状态" width="80" />
+              <el-table-column prop="recorded_at" label="记录时间" width="140" />
+            </el-table>
             <el-collapse v-else-if="b.type === 'sources' && b.items.length">
               <el-collapse-item :title="`引用的培养方案原文（${b.items.length} 段，检索方式：${b.retriever}）`">
                 <div v-for="(s, k) in b.items" :key="k" class="src">
@@ -62,6 +72,7 @@ import { store } from '../store'
 import CreditTable from '../components/CreditTable.vue'
 import CourseTable from '../components/CourseTable.vue'
 import PlanBoard from '../components/PlanBoard.vue'
+import ChangeCard from '../components/ChangeCard.vue'
 
 const router = useRouter()
 const input = ref('')
@@ -74,8 +85,10 @@ const examples = [
   '如果我是新生，想每学期轻松一点，每学期不超过 25 学分',
   '通识选修课有什么要求？',
   '第二课堂的学分怎么拿？',
+  '软件工程从下学期起换成软件工程导论，还是 2 学分',
+  '我记过哪些变更？',
 ]
-const STEP = { get_credit_summary: '查学分', plan_four_years: '排四年规划', suggest_next_semester: '下学期选课建议', search_rules: '查培养方案' }
+const STEP = { get_credit_summary: '查学分', plan_four_years: '排四年规划', suggest_next_semester: '下学期选课建议', search_rules: '查培养方案', propose_change: '整理变更', list_changes: '查变更记录' }
 const stepLabel = (s) => '✓ ' + (STEP[s.tool] || s.tool)
 const md = (t) => DOMPurify.sanitize(marked.parse(t || ''))
 

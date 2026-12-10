@@ -24,4 +24,12 @@ export function resetStore() {
   location.href = '/import'
 }
 
+// 变更记录写入后，各页面用它判断要不要重新计算
+export const bump = reactive({ changes: 0 })
+
+export async function refreshAudit(api) {
+  bump.changes++
+  if (store.profile) store.audit = await api.audit(store.profile)
+}
+
 export const MODE_LABEL = { light_senior: '大四尽量少课', balanced: '每学期尽量平均', none: '不限（选课最少）' }

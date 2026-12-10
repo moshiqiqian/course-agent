@@ -46,6 +46,12 @@
         </el-form-item>
       </el-form>
       <el-alert v-for="n in store.audit.notes" :key="n" :title="n" type="info" :closable="false" show-icon class="mb8" />
+      <template v-if="reconcile">
+        <el-alert v-for="n in reconcile.updates" :key="n" :title="'对账：' + n" type="success" :closable="false" show-icon class="mb8" />
+        <el-alert v-for="n in reconcile.questions" :key="n" :title="'对账：' + n" type="warning" :closable="false" show-icon class="mb8">
+          <template #default>到「变更记录」页处理，或在对话助手里说明。</template>
+        </el-alert>
+      </template>
       <el-button type="primary" size="large" @click="$router.push('/overview')">查看学业总览 →</el-button>
     </div>
 
@@ -68,12 +74,13 @@ import { useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import { UploadFilled } from '@element-plus/icons-vue'
 import { api } from '../api'
-import { store } from '../store'
+import { store, refreshAudit } from '../store'
 
 const router = useRouter()
 const programs = ref([])
 const upcoming = ['软件工程', '网络工程', '物联网工程', '人工智能']
 const failDialog = ref(false)
+const reconcile = ref(null)
 const pendingFails = computed(() => (store.audit?.failed || []).filter((f) => !store.failedAsked.includes(f.code)))
 
 onMounted(async () => { programs.value = await api.programs() })
@@ -84,6 +91,7 @@ async function onFile(f) {
     store.profile = r.profile
     store.audit = r.audit
     store.candidates = r.in_progress_candidates
+    reconcile.value = r.reconcile
     store.failedAsked = []
     store.preference.from_scratch = false
     ElMessage.success('读取成功')
@@ -97,13 +105,23 @@ async function refresh() {
   store.audit = await api.audit(store.profile)
 }
 
-function answerFails(add) {
-  for (const f of pendingFails.value) {
-    store.failedAsked.push(f.code)
-    if (add && !store.profile.retake_plan.includes(f.name)) store.profile.retake_plan.push(f.name)
-  }
+async function answerFails(add) {
+  const fails = [...pendingFails.value]
   failDialog.value = false
-  if (add) ElMessage.success('已加入下学期计划，可以在「四年规划」里看到')
+  for (const f of fails) {
+    store.failedAsked.push(f.code)
+    if (!add) continue
+    try { // 记进个人记录：下学期重修
+      await api.commitChange({ change: { scope: 'personal', op: 'retake', course: f.name, basis: '导入成绩单时确认' },
+        profile: store.profile, program: store.program, grade: store.grade })
+    } catch (e) {
+      ElMessage.error(`${f.name}：${e.message}`)
+    }
+  }
+  if (add) {
+    await refreshAudit(api)
+    ElMessage.success('已记进「我的选课记录」，下学期重修，可以在「四年规划」里看到')
+  }
 }
 
 function simulate() {

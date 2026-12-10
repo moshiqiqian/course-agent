@@ -12,11 +12,11 @@ from typing import Literal
 from langchain_core.tools import StructuredTool
 from pydantic import BaseModel, Field
 
+from .. import changes as chg
 from ..advise import course_table
 from ..audit import audit
-from ..models import PlanPreference, StudentProfile
+from ..models import Change, PlanPreference, StudentProfile
 from ..planner import plan
-from ..program import load_program
 from ..rag.retriever import get_retriever
 
 
@@ -35,8 +35,34 @@ class RuleArgs(BaseModel):
     query: str = Field(description="要在培养方案里查的问题，例如「通识选修课有什么要求」")
 
 
+class ChangeArgs(BaseModel):
+    scope: Literal["program", "personal"] = Field(
+        description="program=专业变更（学校改了培养方案，影响这个专业这个年级所有人）；"
+                    "personal=个人记录（只关于这个学生自己：重修、加课、退课、免修、课程替代）"
+    )
+    op: Literal["add", "remove", "replace", "modify", "requirement", "limit",
+                "retake", "drop", "exempt", "substitute"] = Field(
+        description="program 可用：add 新开课 / remove 取消课程 / replace 换成别的课 / modify 改学分、学期、类别、必修选修 / "
+                    "requirement 改某类别学分要求 / limit 学期选课学分上下限。"
+                    "personal 可用：retake 重修 / add 加选 / drop 退课 / exempt 免修 / substitute 用已修课替代培养方案的课"
+    )
+    course: str | None = Field(None, description="涉及的课程名，尽量用用户原话里的课名，系统会纠正成培养方案里的名字")
+    new_name: str | None = Field(None, description="replace 的新课名；program add 的新课名")
+    category: str | None = Field(None, description="类别：通识必修/通识选修/学科基础/专业必修/专业选修/实践必修；用户没说就不填")
+    credits: float | None = Field(None, description="学分（requirement 时是新的类别学分要求）；没说就不填")
+    semester: int | None = Field(None, description="第几学期（1～8）。program add/modify：开课学期；"
+                                                    "personal：哪个学期修/退。没说就不填（重修、加课默认下学期，退课默认本学期）")
+    from_semester: int | None = Field(None, description="专业变更从第几学期起生效（1～8），「从下学期起」= 当前学期+1；没说就不填")
+    required: bool | None = Field(None, description="modify 时改成必修(true)或选修(false)")
+    max_credits: float | None = Field(None, description="limit：学分上限")
+    min_credits: float | None = Field(None, description="limit：学分下限")
+    substitute_with: str | None = Field(None, description="substitute：用哪门已经修过的课来替代")
+    basis: str = Field("", description="依据，如「教务处 12 月通知」「辅导员说」；用户没说就写「用户口述」")
+
+
 def build_tools(profile: StudentProfile | None, program_name: str, grade: int) -> list[StructuredTool]:
-    program = load_program(program_name, grade)
+    raw_profile = profile
+    profile, program = chg.resolve(profile, program_name, grade)
 
     def credit_summary() -> tuple[str, dict]:
         if profile is None:
@@ -83,7 +109,37 @@ def build_tools(profile: StudentProfile | None, program_name: str, grade: int) -
         return text, {"type": "sources", "retriever": r.name,
                       "items": [{"page": c.page, "text": c.text, "score": round(s, 3)} for c, s in hits]}
 
+    def propose_change(**kw) -> tuple[str, dict]:
+        p = chg.preview(Change(**kw), raw_profile, program_name, grade)
+        text = f"已生成确认卡：{p['op_label']}——{p['summary']}（{p['scope_label']}）。"
+        if p["errors"]:
+            text += "\n有问题，不能记录：" + "；".join(p["errors"]) + "。请把问题告诉用户，让他补充或更正后再提。"
+        else:
+            if p["warnings"]:
+                text += "\n提醒：" + "；".join(p["warnings"])
+            text += "\n影响：" + "；".join(p["impact"])
+            text += "\n还没有写入，要等用户在界面上点「确认记录」。不要说已经记好了。"
+        return text, p
+
+    def list_changes() -> tuple[str, dict]:
+        d = chg.listing(program_name, grade)
+        rows = [("专业变更", e) for e in d["program_changes"]] + [("个人记录", e) for e in d["ledger"]]
+        if not rows:
+            return "还没有任何变更记录。", {"type": "change_list", **d}
+        text = "\n".join(f"[{k}] {e['id']} {e['op_label']}：{e['summary']}（{e['status']}，{e['recorded_at']}，"
+                         f"依据：{e.get('basis') or '无'}）" for k, e in rows)
+        return text, {"type": "change_list", **d}
+
     return [
+        StructuredTool.from_function(
+            func=propose_change, name="propose_change", args_schema=ChangeArgs, response_format="content_and_artifact",
+            description="用户说培养方案有变化（某课取消、换成别的课、改学分、新开课、学分要求或学期学分上下限变了），"
+                        "或说自己的选课变动（重修、加选、退课、免修、课程替代）时调用。只生成确认卡，不会直接写入。",
+        ),
+        StructuredTool.from_function(
+            func=list_changes, name="list_changes", response_format="content_and_artifact",
+            description="查看已经记录的专业变更和个人记录（问「我记过哪些」「培养方案改过什么」时用）。",
+        ),
         StructuredTool.from_function(
             func=credit_summary, name="get_credit_summary", response_format="content_and_artifact",
             description="查学分：各类别要求、已获、在读、还缺多少、缺哪些课、GPA、挂科情况。凡是问学分、能不能毕业、还差什么都用它。",

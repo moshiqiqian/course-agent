@@ -27,7 +27,9 @@ def course_table(result: PlanResult, program: Program, semester: int | None = No
             ][:2]
             why = "补专业选修学分；按你的偏好排在这学期"
         elif c.kind == "重修":
-            alts, why = [], "上学期没通过，按你的选择重修"
+            alts, why = [], "没通过，按你的记录重修"
+        elif c.kind == "加课":
+            alts, why = [], "按你的记录加选"
         elif c.kind == "实践":
             alts, why = [], "实践必修，培养方案规定在这学期做"
         else:

@@ -135,7 +135,13 @@ def audit(profile: StudentProfile, program: Program | None = None) -> AuditResul
                     )
         course_gap = round(sum(m.credits for m in missing_courses), 2)
         missing = round(max(req - got, course_gap, 0.0), 2)
-        in_progress = round(sum(m.credits for m in missing_courses if m.status == "在读"), 2)
+        in_progress = sum(m.credits for m in missing_courses if m.status == "在读")
+        # 个人记录里本学期加选的课（选修、外专业课等，不在上面的缺课清单里）
+        listed = {norm(m.name) for m in missing_courses}
+        in_progress += sum(p.credits for p in profile.planned
+                           if p.semester <= profile.current_semester and p.category == cat
+                           and norm(p.name) not in listed)
+        in_progress = round(min(in_progress, missing), 2)
         if cat == "专业选修" and missing > 0:
             note = f"还差 {missing:g} 学分，从本专业的专业选修课里任选"
         if cat == "通识选修":
@@ -170,6 +176,8 @@ def audit(profile: StudentProfile, program: Program | None = None) -> AuditResul
         notes.append(
             f"{first.name}：第 {first.semester_index} 学期 {first.score_text} 分没过，后来重修通过，只算一次学分"
         )
+
+    notes += [f"按变更记录：{x}" for x in program.changes_applied]
 
     sem_rows = defaultdict(lambda: {"credits": 0.0, "general_elective": 0.0})
     for r in passed_recs:

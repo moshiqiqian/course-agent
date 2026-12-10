@@ -61,6 +61,9 @@ class Program(BaseModel):
     buckets: list[Bucket] = Field(default_factory=list)
     general_elective: GeneralElective
     courses: list[PlanCourse]
+    # 以下由变更记录叠加得到（原件里没有）
+    semester_limits: dict[int, dict] = Field(default_factory=dict)  # {学期(0=每学期): {max, min}}
+    changes_applied: list[str] = Field(default_factory=list)  # 生效的变更，一条一句话
 
     def requirement(self, cat: str) -> float:
         return next(c.required for c in self.categories if c.key == cat)
@@ -86,13 +89,26 @@ class Record(BaseModel):
     void: bool = False
 
 
+class PlannedItem(BaseModel):
+    """个人记录里「打算哪个学期修」的课（重修、加课），由变更记录生成。"""
+
+    name: str
+    category: str
+    credits: float
+    semester: int
+    kind: str  # 重修 / 加课
+    source: str = ""  # 来自哪条记录
+
+
 class StudentProfile(BaseModel):
     program: str
     grade: int
     records: list[Record]
     current_semester: int  # 当前是第几学期
     in_progress: list[str] = Field(default_factory=list)  # 本学期在读、还没出成绩的课
-    retake_plan: list[str] = Field(default_factory=list)  # 同意加入下学期的重修课
+    retake_plan: list[str] = Field(default_factory=list)  # 同意加入下学期的重修课（旧版字段，新版记在个人记录里）
+    planned: list[PlannedItem] = Field(default_factory=list)  # 由个人记录生成，前端不用传
+    dropped: list[str] = Field(default_factory=list)  # 由个人记录生成：退掉的课
 
 
 # ---------- 审核结果 ----------
@@ -180,3 +196,32 @@ class PlanResult(BaseModel):
     general_elective_remaining: float
     explanation: list[str]
     feasible: bool = True
+
+
+# ---------- 变更记录 ----------
+class Change(BaseModel):
+    """一条变更。scope=program 是专业变更（大家共用），scope=personal 是个人记录。
+
+    专业变更 op：add 新增课程 / remove 取消课程 / replace 替换课程 / modify 修改课程 /
+               requirement 修改类别学分要求 / limit 学期学分上下限
+    个人记录 op：retake 重修 / add 加课 / drop 退课 / exempt 免修 / substitute 课程替代
+    """
+
+    id: str = ""
+    scope: str  # program / personal
+    op: str
+    course: str | None = None  # 涉及的课（培养方案里的课名）；requirement 时不填
+    new_name: str | None = None  # replace / add（专业）：新课名
+    category: str | None = None
+    credits: float | None = None
+    semester: int | None = None  # 专业：新课开课学期；个人：哪个学期修/退/免
+    from_semester: int | None = None  # 专业变更从第几学期起生效（不填＝全部）
+    required: bool | None = None
+    max_credits: float | None = None  # limit
+    min_credits: float | None = None
+    substitute_with: str | None = None  # substitute：用哪门已修的课替代 course
+    basis: str = ""  # 依据：教务通知、链接、本人口述
+    status: str = ""  # 专业：有效/已撤销；个人：计划中/已完成/已撤销
+    note: str = ""
+    recorded_at: str = ""
+    recorded_by: str = ""

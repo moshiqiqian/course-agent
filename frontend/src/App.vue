@@ -35,7 +35,7 @@
 
 <script setup>
 import { ElMessageBox } from 'element-plus'
-import { ChatDotRound, DataAnalysis, Calendar, Upload, MoreFilled } from '@element-plus/icons-vue'
+import { ChatDotRound, DataAnalysis, Calendar, Upload, MoreFilled, Notebook } from '@element-plus/icons-vue'
 import { store, resetStore } from './store'
 
 const nav = [
@@ -43,6 +43,7 @@ const nav = [
   { path: '/overview', title: '学业总览', icon: DataAnalysis },
   { path: '/plan', title: '四年规划', icon: Calendar },
   { path: '/chat', title: '对话助手', icon: ChatDotRound },
+  { path: '/changes', title: '变更记录', icon: Notebook },
 ]
 
 async function clearData() {

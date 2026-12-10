@@ -12,6 +12,7 @@
         <template #default="{ row }">
           <span>{{ row.name }}</span>
           <el-tag v-if="row.kind === '重修'" type="danger" size="small" class="ml">重修</el-tag>
+          <el-tag v-if="row.kind === '加课'" size="small" class="ml">加课</el-tag>
         </template>
       </el-table-column>
       <el-table-column prop="category" label="类别" width="96" />

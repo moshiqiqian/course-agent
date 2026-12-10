@@ -7,6 +7,7 @@
 
 from __future__ import annotations
 
+import datetime as dt
 import os
 
 from langchain_core.messages import AIMessage, HumanMessage, SystemMessage, ToolMessage
@@ -29,7 +30,11 @@ SYSTEM_PROMPT = """你是西南民族大学的选课规划助手，帮学生查�
 3. 不要把工具已经给出的表格再用文字或 markdown 表格重复一遍。
 4. 如果工具提示有没通过的课，要主动问：「XX 没通过，补考过了吗？要不要加入下学期计划？」
 5. 通识选修不计入每学期选课学分，单独说。
-6. 用中文，简洁，不客套。
+6. 用户说培养方案变了（课程取消、替换、改学分、新开课、学分要求或学分上下限变了），或说自己重修、加课、退课、免修、
+   课程替代 → 调用 propose_change 生成确认卡。你只说明「我理解成了什么、会有什么影响」，并请用户在卡片上确认；
+   卡片没确认前不要说「已记录」。信息不全（比如新课几学分、算什么类别）先问清楚再提；课名对不上时按工具给的候选问用户。
+   分清范围：学校改的规则 → scope=program；只关于这个学生自己的 → scope=personal。
+7. 用中文，简洁，不客套。
 """
 
 
@@ -50,8 +55,12 @@ def build_graph(profile: StudentProfile | None, program: str, grade: int, llm=No
     tools = build_tools(profile, program, grade)
     model = (llm or make_llm()).bind_tools(tools)
 
+    cur = f"学生现在是第 {profile.current_semester} 学期（下学期＝第 {profile.current_semester + 1} 学期）。" \
+        if profile else "还没有导入成绩单。"
+    context = f"\n\n当前情况：今天 {dt.date.today():%Y-%m-%d}；{grade} 级「{program}」；{cur}"
+
     def agent(state: MessagesState):
-        return {"messages": [model.invoke([SystemMessage(SYSTEM_PROMPT), *state["messages"]])]}
+        return {"messages": [model.invoke([SystemMessage(SYSTEM_PROMPT + context), *state["messages"]])]}
 
     def route(state: MessagesState):
         last = state["messages"][-1]

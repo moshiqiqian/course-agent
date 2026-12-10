@@ -71,13 +71,35 @@ def _plan_for_student(program: Program, profile: StudentProfile, pref: PlanPrefe
         if norm(c.name) in in_prog and c.name not in matched:
             semesters[cur].append(PlannedCourse(name=c.name, category=c.category, credits=c.credits,
                                                 kind="在读", locked=True, page=c.page))
+    shown = {norm(p.name) for p in semesters[cur]}
+    for it in profile.planned:  # 个人记录里本学期加选的其他课
+        if it.semester <= cur and norm(it.name) not in shown:
+            semesters[cur].append(PlannedCourse(name=it.name, category=it.category, credits=it.credits,
+                                                kind="在读", locked=True))
 
     fixed: dict[int, list[PlannedCourse]] = {s: [] for s in range(start, LAST + 1)}
     if start > LAST:
         notes.append("已经是最后一个学期，没有可以再排的学期了。")
+    # 个人记录：打算以后修的课（重修、加课）
+    planned_names: set[str] = set()
+    planned_elective = planned_ge = 0.0
+    for it in profile.planned:
+        if it.semester <= cur:
+            continue
+        s = min(it.semester, LAST)
+        planned_names.add(norm(it.name))
+        if it.category == "专业选修":
+            planned_elective += it.credits
+        if it.category == "通识选修":
+            planned_ge += it.credits
+        fixed[s].append(PlannedCourse(name=it.name, category=it.category, credits=it.credits, kind=it.kind,
+                                      locked=True))
+        notes.append(f"「{it.name}」{it.kind}，按你的记录排在第 {s} 学期。")
+    dropped = {norm(n) for n in profile.dropped}
     # 还没修的必修课
     for c in program.courses:
-        if not c.required or c.name in matched or norm(c.name) in in_prog:
+        names_c = {norm(n) for n in [c.name, *c.aliases]}
+        if not c.required or c.name in matched or norm(c.name) in in_prog or names_c & planned_names:
             continue
         s = c.semester or start
         if s < start:
@@ -89,20 +111,23 @@ def _plan_for_student(program: Program, profile: StudentProfile, pref: PlanPrefe
     # 同意重修的课
     for name in profile.retake_plan:
         r = next((x for x in best if norm(x.name) == norm(name)), None)
-        if r and start <= LAST:
+        if r and start <= LAST and norm(r.name) not in planned_names:
             fixed[start].append(PlannedCourse(name=r.name, category=r.category, credits=r.credits, kind="重修",
                                               locked=True))
             notes.append(f"「{r.name}」重修，排在第 {start} 学期（下学期），具体上课时间选课时才知道。")
 
-    elective_gap = next(c.missing for c in aud.categories if c.category == "专业选修")
-    taken_names = {norm(r.name) for r in passed_recs} | in_prog
+    elec = next(c for c in aud.categories if c.category == "专业选修")
+    elective_gap = max(0.0, elec.missing - elec.in_progress - planned_elective)
+    taken_names = {norm(r.name) for r in passed_recs} | in_prog | planned_names
     candidates = [
         c for c in program.courses
         if c.category == "专业选修" and c.semester and c.semester >= start
         and not ({norm(n) for n in [c.name, *c.aliases]} & taken_names)
     ]
-    ge_remaining = max(0.0, program.general_elective.credits
-                       - next(c.earned for c in aud.categories if c.category == "通识选修"))
+    if dropped:
+        pref = pref.model_copy(update={"exclude": [*pref.exclude, *profile.dropped]})
+    ge = next(c for c in aud.categories if c.category == "通识选修")
+    ge_remaining = max(0.0, program.general_elective.credits - ge.earned - ge.in_progress - planned_ge)
     return _solve(program, pref, semesters, fixed, candidates, elective_gap, start, cur, ge_remaining, notes,
                   bucket_todo=[m for c in aud.categories for m in c.missing_courses if m.semester is None
                                and m.status != "在读"])
@@ -127,6 +152,12 @@ def _plan_from_scratch(program: Program, pref: PlanPreference) -> PlanResult:
 
 
 # ---------------------------------------------------------------- 求解
+def limits_for(program: Program, pref: PlanPreference, s: int) -> tuple[float | None, float | None]:
+    """某学期的学分上下限：你在页面上填的优先，其次是专业变更里记的（该学期的，或「每学期」的）。"""
+    lim = program.semester_limits.get(s) or program.semester_limits.get(0) or {}
+    return (pref.max_credits or lim.get("max"), pref.min_credits or lim.get("min"))
+
+
 def _solve(program, pref, semesters, fixed, candidates, elective_gap, start, cur, ge_remaining, notes,
            bucket_todo) -> PlanResult:
     plan_sems = list(range(start, LAST + 1))
@@ -161,11 +192,12 @@ def _solve(program, pref, semesters, fixed, candidates, elective_gap, start, cur
     extra = m.NewIntVar(0, 1000, "extra")
     m.Add(extra >= elec_sum - gap)
 
-    max_c = _s(pref.max_credits) if pref.max_credits else None
-    min_c = _s(pref.min_credits) if pref.min_credits else None
     loads, over, under = {}, [], []
     for s in plan_sems:
-        fixed_s = sum(_s(p.credits) for p in fixed.get(s, []))
+        lim_max, lim_min = limits_for(program, pref, s)
+        max_c = _s(lim_max) if lim_max else None
+        min_c = _s(lim_min) if lim_min else None
+        fixed_s = sum(_s(p.credits) for p in fixed.get(s, []) if p.category != "通识选修")
         load = m.NewIntVar(0, 2000, f"load{s}")
         m.Add(load == fixed_s + sum(_s(c.credits) * x[i] for i, c in enumerate(candidates) if c.semester == s))
         loads[s] = load
@@ -223,7 +255,8 @@ def _solve(program, pref, semesters, fixed, candidates, elective_gap, start, cur
             semester=s, label=semester_label(s), done=s < start, current=(s == cur),
             courses=cs, credits=credits, required_credits=req, elective_credits=round(credits - req, 2),
             general_elective=round(sum(p.credits for p in cs if p.category == "通识选修"), 2),
-            over_limit=bool(pref.max_credits and s >= start and credits > pref.max_credits),
+            over_limit=bool(limits_for(program, pref, s)[0] and s >= start
+                            and credits > limits_for(program, pref, s)[0]),
         ))
 
     # 通识选修单独安排：放到负担最轻的学期（不计入每学期选课学分）
@@ -264,13 +297,15 @@ def _explain(pref, out, start, elec_total, gap, ge_remaining, program, bucket_to
     if pref.mode == "light_senior":
         senior = sum(sp.credits for sp in out if sp.semester >= 7 and not sp.done)
         e.append(f"大四（第7、8学期）合计 {senior:g} 学分，主要是创新创业实践、毕业实习和毕业论文这些必须在大四做的。")
-    if pref.max_credits:
+    has_limit = pref.max_credits or any(v.get("max") for v in program.semester_limits.values())
+    if has_limit:
         bad = [sp for sp in todo if sp.over_limit]
+        src = "你填的" if pref.max_credits else "变更记录里的"
         if bad:
-            e.append("这些学期超过上限 {:g} 学分，主要是必修课，挪不走：{}。".format(
-                pref.max_credits, "、".join(f"第{sp.semester}学期 {sp.credits:g}" for sp in bad)))
+            e.append(f"这些学期超过{src}学分上限，主要是必修课，挪不走："
+                     + "、".join(f"第{sp.semester}学期 {sp.credits:g}" for sp in bad) + "。")
         else:
-            e.append(f"每学期都没超过上限 {pref.max_credits:g} 学分。")
+            e.append(f"每学期都没超过{src}学分上限。")
     if ge_remaining > 0:
         where = "、".join(f"第{sp.semester}学期 {sp.general_elective:g}" for sp in out
                           if sp.general_elective and (not sp.done or sp.current))
