@@ -5,7 +5,7 @@ export default defineConfig({
   plugins: [vue()],
   server: {
     port: 5173,
-    proxy: { '/api': 'http://127.0.0.1:8501' },
+    proxy: { '/api': 'http://127.0.0.1:18501' },
   },
   build: { chunkSizeWarningLimit: 3000 },
 })

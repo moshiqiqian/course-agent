@@ -69,6 +69,7 @@ class BM25Retriever:
 
 
 MODEL_FILES = ["*.json", "*.bin", "*.safetensors", "*.pt", "*.model", "*.txt"]
+SKIP_FILES = ["imgs/*", "onnx/*"]
 
 
 def local_model(repo: str) -> str:
@@ -81,13 +82,13 @@ def local_model(repo: str) -> str:
         from modelscope import snapshot_download as ms_download
 
         cache = os.getenv("MODELSCOPE_CACHE")
-        return ms_download(repo, allow_patterns=MODEL_FILES, cache_dir=cache)
+        return ms_download(repo, allow_patterns=MODEL_FILES, ignore_patterns=SKIP_FILES, cache_dir=cache)
     except Exception as e:  # noqa: BLE001
         errors.append(f"ModelScope: {e}")
     try:
         from huggingface_hub import snapshot_download
 
-        return snapshot_download(repo, allow_patterns=MODEL_FILES, ignore_patterns=["imgs/*", "onnx/*"])
+        return snapshot_download(repo, allow_patterns=MODEL_FILES, ignore_patterns=SKIP_FILES)
     except Exception as e:  # noqa: BLE001
         errors.append(f"HuggingFace: {e}")
     raise RuntimeError("模型下载失败：" + "；".join(errors))

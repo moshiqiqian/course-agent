@@ -136,5 +136,5 @@ if DIST.exists():
 def run():
     import uvicorn
 
-    uvicorn.run("course_agent.api.main:app", host="127.0.0.1", port=int(os.getenv("PORT", "8501")))
+    uvicorn.run("course_agent.api.main:app", host="127.0.0.1", port=int(os.getenv("PORT", "18501")))
 
