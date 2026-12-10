@@ -11,4 +11,4 @@ if not exist frontend\dist\index.html (
 )
 cd backend
 start "" http://127.0.0.1:8501
-uv run python -c "from course_agent.api.main import run; run()"
+uv run course-agent

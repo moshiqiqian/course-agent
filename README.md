@@ -48,6 +48,6 @@ samples/   去掉姓名、学号的样例成绩单
 2. 首次：`cd backend && uv sync --extra vector`（向量检索要下载 bge-m3 和重排模型，约 4.4GB；不想下载就把 `.env` 里的 `RAG_BACKEND` 改成 `bm25`，并只跑 `uv sync`）。
 3. 双击 `start.bat`，浏览器打开 http://127.0.0.1:8501 。
 
-开发时：`backend` 里 `uv run python -c "from course_agent.api.main import run; run()"`，`frontend` 里 `npm run dev`（http://localhost:5173）。
+开发时：`backend` 里 `uv run course-agent`，`frontend` 里 `npm run dev`（http://localhost:5173）。
 
 测试：`cd backend && uv run pytest`。

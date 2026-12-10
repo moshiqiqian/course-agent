@@ -72,10 +72,25 @@ MODEL_FILES = ["*.json", "*.bin", "*.safetensors", "*.pt", "*.model", "*.txt"]
 
 
 def local_model(repo: str) -> str:
-    """只下载模型需要的文件（权重、分词器、配置），不拉仓库里的图片等杂项；已下载过就直接用本地缓存。"""
-    from huggingface_hub import snapshot_download
+    """只下载模型需要的文件（权重、分词器、配置），已下载过就直接用本地缓存。
 
-    return snapshot_download(repo, allow_patterns=MODEL_FILES, ignore_patterns=["imgs/*", "onnx/*"])
+    先从魔搭 ModelScope 下（国内快、不限流），失败再试 Hugging Face（可用 HF_ENDPOINT 指向镜像）。
+    """
+    errors = []
+    try:
+        from modelscope import snapshot_download as ms_download
+
+        cache = os.getenv("MODELSCOPE_CACHE")
+        return ms_download(repo, allow_patterns=MODEL_FILES, cache_dir=cache)
+    except Exception as e:  # noqa: BLE001
+        errors.append(f"ModelScope: {e}")
+    try:
+        from huggingface_hub import snapshot_download
+
+        return snapshot_download(repo, allow_patterns=MODEL_FILES, ignore_patterns=["imgs/*", "onnx/*"])
+    except Exception as e:  # noqa: BLE001
+        errors.append(f"HuggingFace: {e}")
+    raise RuntimeError("模型下载失败：" + "；".join(errors))
 
 
 class BgeRetriever:
