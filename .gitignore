@@ -1,0 +1,14 @@
+# 个人数据：原始成绩单、学业情况、课表一律不进 git（只放 samples/ 里去掉姓名学号的样例）
+private/
+*.json.txt
+**/课表/
+# 密钥
+.env
+# 生成物
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+node_modules/
+frontend/dist/
+*.log

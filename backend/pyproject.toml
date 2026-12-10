@@ -1,0 +1,46 @@
+[project]
+name = "course-agent"
+version = "0.1.0"
+description = "选课规划 Agent（毕业设计）：学分审核、四年课程规划、培养方案问答"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "python-multipart>=0.0.9",
+    "pydantic>=2.7",
+    "openpyxl>=3.1",
+    "ortools>=9.10",
+    "langgraph>=0.2.60",
+    "langchain-core>=0.3",
+    "langchain-openai>=0.2",
+    "python-dotenv>=1.0",
+    "jieba>=0.42",
+    "rank-bm25>=0.2.2",
+    "numpy>=1.26",
+]
+
+[project.optional-dependencies]
+# 本机向量检索（bge-m3 + 重排）。不装时自动退回 BM25 关键词检索。
+vector = [
+    "FlagEmbedding>=1.3",
+    "torch>=2.3",
+]
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.6", "httpx>=0.27"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/course_agent"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+
+[tool.ruff.lint]
+extend-ignore = ["B008"]  # FastAPI 的 File()/Form() 写法

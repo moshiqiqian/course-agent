@@ -1,0 +1,1422 @@
+{
+ "id": "cs",
+ "rules_file": "cs_2023.txt",
+ "program": "计算机科学与技术",
+ "group": "计算机类",
+ "grade": 2023,
+ "degree": "工学学士",
+ "source": "西南民族大学本科专业人才培养方案（2023级）.pdf",
+ "pages": [
+  271,
+  277
+ ],
+ "total_required": 166,
+ "categories": [
+  {
+   "key": "通识必修",
+   "required": 40
+  },
+  {
+   "key": "通识选修",
+   "required": 6
+  },
+  {
+   "key": "学科基础",
+   "required": 23
+  },
+  {
+   "key": "专业必修",
+   "required": 37.5
+  },
+  {
+   "key": "专业选修",
+   "required": 33
+  },
+  {
+   "key": "实践必修",
+   "required": 26.5
+  }
+ ],
+ "buckets": [
+  {
+   "name": "第二课堂（含社会实践、劳动教育及其它活动）",
+   "category": "实践必修",
+   "credits": 4.0,
+   "page": 277,
+   "members": [
+    "社会实践",
+    "大学生劳动教育",
+    "社区劳动实践"
+   ],
+   "note": "劳动教育由学生处安排，其余由校团委安排；不占课表时间"
+  }
+ ],
+ "general_elective": {
+  "credits": 6.0,
+  "page": 277,
+  "counts_toward_semester_limit": false,
+  "rule": "美学与艺术模块必修 1 门 2 学分；其他模块任修 4 学分；合计 6 学分",
+  "plan_items": [
+   {
+    "name": "“四史”模块",
+    "credits": 1.0,
+    "semester": 3
+   },
+   {
+    "name": "国家安全教育",
+    "credits": 1.0,
+    "semester": 2,
+    "note": "培养方案标「必选」"
+   },
+   {
+    "name": "公共艺术及中华文化模块",
+    "credits": 2.0,
+    "semester": null
+   },
+   {
+    "name": "通识选修",
+    "credits": 2.0,
+    "semester": null
+   }
+  ]
+ },
+ "courses": [
+  {
+   "name": "中华文化导论",
+   "category": "通识必修",
+   "credits": 2.0,
+   "hours": {
+    "theory": 32,
+    "lab": 0,
+    "practice": 0,
+    "total": 32
+   },
+   "weeks": "1-16",
+   "semester": 1,
+   "page": 271,
+   "aliases": [],
+   "required": true,
+   "default_selected": false
+  },
+  {
+   "name": "体育与健康（一）",
+   "category": "通识必修",
+   "credits": 1.0,
+   "hours": {
+    "theory": 0,
+    "lab": 0,
+    "practice": 32,
+    "total": 32
+   },
+   "weeks": "1-16",
+   "semester": 1,
+   "page": 271,
+   "aliases": [],
+   "required": true,
+   "default_selected": false,
+   "slot": "体育",
+   "note": "成绩单里按具体项目记，如五人制足球(1)、乒乓球(1)，课程代码以 TY 开头"
+  },
+  {
+   "name": "体育与健康（二）",
+   "category": "通识必修",
+   "credits": 1.0,
+   "hours": {
+    "theory": 0,
+    "lab": 0,
+    "practice": 32,
+    "total": 32
+   },
+   "weeks": "1-16",
+   "semester": 2,
+   "page": 271,
+   "aliases": [],
+   "required": true,
+   "default_selected": false,
+   "slot": "体育",
+   "note": "成绩单里按具体项目记，如五人制足球(1)、乒乓球(1)，课程代码以 TY 开头"
+  },
+  {
+   "name": "体育与健康（三）",
+   "category": "通识必修",
+   "credits": 1.0,
+   "hours": {
+    "theory": 0,
+    "lab": 0,
+    "practice": 32,
+    "total": 32
+   },
+   "weeks": "1-16",
+   "semester": 3,
+   "page": 271,
+   "aliases": [],
+   "required": true,
+   "default_selected": false,
+   "slot": "体育",
+   "note": "成绩单里按具体项目记，如五人制足球(1)、乒乓球(1)，课程代码以 TY 开头"
+  },
+  {
+   "name": "职业生涯规划",
+   "category": "通识必修",
+   "credits": 1.0,
+   "hours": {
+    "theory": 8,
+    "lab": 0,
+    "practice": 8,
+    "total": 16
+   },
+   "weeks": "1-16",
+   "semester": 1,
+   "page": 271,
+   "aliases": [],
+   "required": true,
+   "default_selected": false
+  },
+  {
+   "name": "中华民族共同体概论",
+   "category": "通识必修",
+   "credits": 2.0,
+   "hours": {
+    "theory": 24,
+    "lab": 0,
+    "practice": 8,
+    "total": 32
+   },
+   "weeks": "1-16",
+   "semester": 2,
+   "page": 271,
+   "aliases": [],
+   "required": true,
+   "default_selected": false
+  },
+  {
+   "name": "中国近现代史纲要",
+   "category": "通识必修",
+   "credits": 3.0,
+   "hours": {
+    "theory": 32,
+    "lab": 0,
+    "practice": 16,
+    "total": 48
+   },
+   "weeks": "1-16",
+   "semester": 2,
+   "page": 271,
+   "aliases": [],
+   "required": true,
+   "default_selected": false
+  },
+  {
+   "name": "思想道德与法治",
+   "category": "通识必修",
+   "credits": 3.0,
+   "hours": {
+    "theory": 32,
+    "lab": 0,
+    "practice": 16,
+    "total": 48
+   },
+   "weeks": "1-16",
+   "semester": 1,
+   "page": 271,
+   "aliases": [],
+   "required": true,
+   "default_selected": false
+  },
+  {
+   "name": "大学生心理健康教育",
+   "category": "通识必修",
+   "credits": 2.0,
+   "hours": {
+    "theory": 32,
+    "lab": 0,
+    "practice": 0,
+    "total": 32
+   },
+   "weeks": "9-16",
+   "semester": 2,
+   "page": 271,
+   "aliases": [],
+   "required": true,
+   "default_selected": false
+  },
+  {
+   "name": "大学英语Ⅰ（一）",
+   "category": "通识必修",
+   "credits": 3.0,
+   "hours": {
+    "theory": 48,
+    "lab": 0,
+    "practice": 0,
+    "total": 48
+   },
+   "weeks": "1-16",
+   "semester": 1,
+   "page": 271,
+   "aliases": [],
+   "required": true,
+   "default_selected": false
+  },
+  {
+   "name": "大学英语 I（二）",
+   "category": "通识必修",
+   "credits": 3.0,
+   "hours": {
+    "theory": 48,
+    "lab": 0,
+    "practice": 0,
+    "total": 48
+   },
+   "weeks": "1-16",
+   "semester": 2,
+   "page": 271,
+   "aliases": [],
+   "required": true,
+   "default_selected": false
+  },
+  {
+   "name": "大学英语 I（三）",
+   "category": "通识必修",
+   "credits": 2.0,
+   "hours": {
+    "theory": 32,
+    "lab": 0,
+    "practice": 0,
+    "total": 32
+   },
+   "weeks": "1-16",
+   "semester": 3,
+   "page": 271,
+   "aliases": [],
+   "required": true,
+   "default_selected": false
+  },
+  {
+   "name": "创业基础",
+   "category": "通识必修",
+   "credits": 1.0,
+   "hours": {
+    "theory": 8,
+    "lab": 0,
+    "practice": 8,
+    "total": 16
+   },
+   "weeks": "1-16",
+   "semester": 3,
+   "page": 271,
+   "aliases": [],
+   "required": true,
+   "default_selected": false
+  },
+  {
+   "name": "形势与政策（一）",
+   "category": "通识必修",
+   "credits": 0.3,
+   "hours": {
+    "theory": 6,
+    "lab": 0,
+    "practice": 0,
+    "total": 6
+   },
+   "weeks": "6-10（双周）",
+   "semester": 1,
+   "page": 271,
+   "aliases": [],
+   "required": true,
+   "default_selected": false,
+   "note": "形势与政策 1～6 学期分期授课，7～8 学期自学，总学分 2"
+  },
+  {
+   "name": "形势与政策（二）",
+   "category": "通识必修",
+   "credits": 0.3,
+   "hours": {
+    "theory": 6,
+    "lab": 0,
+    "practice": 0,
+    "total": 6
+   },
+   "weeks": "6-10（双周）",
+   "semester": 2,
+   "page": 272,
+   "aliases": [],
+   "required": true,
+   "default_selected": false,
+   "note": "形势与政策 1～6 学期分期授课，7～8 学期自学，总学分 2"
+  },
+  {
+   "name": "形势与政策（三）",
+   "category": "通识必修",
+   "credits": 0.4,
+   "hours": {
+    "theory": 8,
+    "lab": 0,
+    "practice": 0,
+    "total": 8
+   },
+   "weeks": "6-12（双周）",
+   "semester": 3,
+   "page": 272,
+   "aliases": [],
+   "required": true,
+   "default_selected": false,
+   "note": "形势与政策 1～6 学期分期授课，7～8 学期自学，总学分 2"
+  },
+  {
+   "name": "高等数学 I（上）",
+   "category": "学科基础",
+   "credits": 4.5,
+   "hours": {
+    "theory": 72,
+    "lab": 0,
+    "practice": 0,
+    "total": 72
+   },
+   "weeks": "2-16",
+   "semester": 1,
+   "page": 272,
+   "aliases": [],
+   "required": true,
+   "default_selected": false
+  },
+  {
+   "name": "高等数学 I（下）",
+   "category": "学科基础",
+   "credits": 6.0,
+   "hours": {
+    "theory": 96,
+    "lab": 0,
+    "practice": 0,
+    "total": 96
+   },
+   "weeks": "1-16",
+   "semester": 2,
+   "page": 272,
+   "aliases": [],
+   "required": true,
+   "default_selected": false
+  },
+  {
+   "name": "线性代数 I",
+   "category": "学科基础",
+   "credits": 4.0,
+   "hours": {
+    "theory": 64,
+    "lab": 0,
+    "practice": 0,
+    "total": 64
+   },
+   "weeks": "1-16",
+   "semester": 1,
+   "page": 272,
+   "aliases": [],
+   "required": true,
+   "default_selected": false
+  },
+  {
+   "name": "概率论与数理统计 I",
+   "category": "学科基础",
+   "credits": 4.0,
+   "hours": {
+    "theory": 64,
+    "lab": 0,
+    "practice": 0,
+    "total": 64
+   },
+   "weeks": "1-16",
+   "semester": 3,
+   "page": 272,
+   "aliases": [
+    "概率与数理统计Ⅰ"
+   ],
+   "required": true,
+   "default_selected": false
+  },
+  {
+   "name": "大学物理 IV",
+   "category": "学科基础",
+   "credits": 4.0,
+   "hours": {
+    "theory": 64,
+    "lab": 0,
+    "practice": 0,
+    "total": 64
+   },
+   "weeks": "1-16",
+   "semester": 2,
+   "page": 272,
+   "aliases": [],
+   "required": true,
+   "default_selected": false
+  },
+  {
+   "name": "大学物理实验 IV",
+   "category": "学科基础",
+   "credits": 0.5,
+   "hours": {
+    "theory": 0,
+    "lab": 16,
+    "practice": 0,
+    "total": 16
+   },
+   "weeks": "9-14",
+   "semester": 2,
+   "page": 272,
+   "aliases": [],
+   "required": true,
+   "default_selected": false
+  },
+  {
+   "name": "程序设计",
+   "category": "专业必修",
+   "credits": 3.0,
+   "hours": {
+    "theory": 48,
+    "lab": 0,
+    "practice": 0,
+    "total": 48
+   },
+   "weeks": "1-16",
+   "semester": 1,
+   "page": 272,
+   "aliases": [],
+   "required": true,
+   "default_selected": false
+  },
+  {
+   "name": "程序设计实验",
+   "category": "专业必修",
+   "credits": 1.0,
+   "hours": {
+    "theory": 0,
+    "lab": 32,
+    "practice": 0,
+    "total": 32
+   },
+   "weeks": "1-16",
+   "semester": 1,
+   "page": 272,
+   "aliases": [],
+   "required": true,
+   "default_selected": false
+  },
+  {
+   "name": "离散数学",
+   "category": "专业必修",
+   "credits": 4.0,
+   "hours": {
+    "theory": 64,
+    "lab": 0,
+    "practice": 0,
+    "total": 64
+   },
+   "weeks": "1-16",
+   "semester": 2,
+   "page": 272,
+   "aliases": [],
+   "required": true,
+   "default_selected": false
+  },
+  {
+   "name": "计算机网络",
+   "category": "专业必修",
+   "credits": 3.0,
+   "hours": {
+    "theory": 48,
+    "lab": 0,
+    "practice": 0,
+    "total": 48
+   },
+   "weeks": "1-16",
+   "semester": 3,
+   "page": 272,
+   "aliases": [],
+   "required": true,
+   "default_selected": false
+  },
+  {
+   "name": "计算机网络实验",
+   "category": "专业必修",
+   "credits": 0.5,
+   "hours": {
+    "theory": 0,
+    "lab": 16,
+    "practice": 0,
+    "total": 16
+   },
+   "weeks": "9-16",
+   "semester": 3,
+   "page": 272,
+   "aliases": [],
+   "required": true,
+   "default_selected": false
+  },
+  {
+   "name": "数字逻辑与数字电路",
+   "category": "专业必修",
+   "credits": 3.0,
+   "hours": {
+    "theory": 48,
+    "lab": 0,
+    "practice": 0,
+    "total": 48
+   },
+   "weeks": "1-16",
+   "semester": 3,
+   "page": 272,
+   "aliases": [],
+   "required": true,
+   "default_selected": false
+  },
+  {
+   "name": "数字逻辑与数字电路实验",
+   "category": "专业必修",
+   "credits": 1.0,
+   "hours": {
+    "theory": 0,
+    "lab": 32,
+    "practice": 0,
+    "total": 32
+   },
+   "weeks": "1-16",
+   "semester": 3,
+   "page": 272,
+   "aliases": [],
+   "required": true,
+   "default_selected": false
+  },
+  {
+   "name": "数据结构",
+   "category": "专业必修",
+   "credits": 3.0,
+   "hours": {
+    "theory": 48,
+    "lab": 0,
+    "practice": 0,
+    "total": 48
+   },
+   "weeks": "1-16",
+   "semester": 3,
+   "page": 272,
+   "aliases": [],
+   "required": true,
+   "default_selected": false
+  },
+  {
+   "name": "数据结构实验",
+   "category": "专业必修",
+   "credits": 1.0,
+   "hours": {
+    "theory": 0,
+    "lab": 32,
+    "practice": 0,
+    "total": 32
+   },
+   "weeks": "1-16",
+   "semester": 3,
+   "page": 272,
+   "aliases": [],
+   "required": true,
+   "default_selected": false
+  },
+  {
+   "name": "计算机科学与技术引论",
+   "category": "专业选修",
+   "credits": 1.5,
+   "hours": {
+    "theory": 24,
+    "lab": 0,
+    "practice": 0,
+    "total": 24
+   },
+   "weeks": "1-12",
+   "semester": 1,
+   "page": 272,
+   "aliases": [],
+   "required": false,
+   "default_selected": true,
+   "note": "计算机类第 1～2 学期统一排课，按默认已选处理"
+  },
+  {
+   "name": "计算机应用技术实践",
+   "category": "专业选修",
+   "credits": 0.5,
+   "hours": {
+    "theory": 0,
+    "lab": 16,
+    "practice": 0,
+    "total": 16
+   },
+   "weeks": "1-8",
+   "semester": 1,
+   "page": 272,
+   "aliases": [],
+   "required": false,
+   "default_selected": true,
+   "note": "计算机类第 1～2 学期统一排课，按默认已选处理"
+  },
+  {
+   "name": "面向对象程序设计",
+   "category": "专业选修",
+   "credits": 2.0,
+   "hours": {
+    "theory": 32,
+    "lab": 0,
+    "practice": 0,
+    "total": 32
+   },
+   "weeks": "1-16",
+   "semester": 2,
+   "page": 272,
+   "aliases": [],
+   "required": false,
+   "default_selected": true,
+   "note": "计算机类第 1～2 学期统一排课，按默认已选处理"
+  },
+  {
+   "name": "面向对象程序设计实验",
+   "category": "专业选修",
+   "credits": 1.0,
+   "hours": {
+    "theory": 0,
+    "lab": 32,
+    "practice": 0,
+    "total": 32
+   },
+   "weeks": "1-16",
+   "semester": 2,
+   "page": 272,
+   "aliases": [],
+   "required": false,
+   "default_selected": true,
+   "note": "计算机类第 1～2 学期统一排课，按默认已选处理"
+  },
+  {
+   "name": "军事理论",
+   "category": "实践必修",
+   "credits": 1.0,
+   "hours": {
+    "theory": 36,
+    "lab": 0,
+    "practice": 0,
+    "total": 36
+   },
+   "weeks": "1-16",
+   "semester": 1,
+   "page": 272,
+   "aliases": [],
+   "required": true,
+   "default_selected": false
+  },
+  {
+   "name": "马克思主义基本原理",
+   "category": "通识必修",
+   "credits": 3.0,
+   "hours": {
+    "theory": 32,
+    "lab": 0,
+    "practice": 16,
+    "total": 48
+   },
+   "weeks": "1-16",
+   "semester": 4,
+   "page": 276,
+   "aliases": [],
+   "required": true,
+   "default_selected": false
+  },
+  {
+   "name": "体育与健康（四）",
+   "category": "通识必修",
+   "credits": 1.0,
+   "hours": {
+    "theory": 0,
+    "lab": 0,
+    "practice": 32,
+    "total": 32
+   },
+   "weeks": "1-16",
+   "semester": 4,
+   "page": 276,
+   "aliases": [],
+   "required": true,
+   "default_selected": false,
+   "slot": "体育",
+   "note": "成绩单里按具体项目记，如五人制足球(1)、乒乓球(1)，课程代码以 TY 开头"
+  },
+  {
+   "name": "大学英语 I（四）",
+   "category": "通识必修",
+   "credits": 2.0,
+   "hours": {
+    "theory": 32,
+    "lab": 0,
+    "practice": 0,
+    "total": 32
+   },
+   "weeks": "1-16",
+   "semester": 4,
+   "page": 276,
+   "aliases": [],
+   "required": true,
+   "default_selected": false
+  },
+  {
+   "name": "形势与政策（四）",
+   "category": "通识必修",
+   "credits": 0.4,
+   "hours": {
+    "theory": 8,
+    "lab": 0,
+    "practice": 0,
+    "total": 8
+   },
+   "weeks": "6-12（双周）",
+   "semester": 4,
+   "page": 276,
+   "aliases": [],
+   "required": true,
+   "default_selected": false,
+   "note": "形势与政策 1～6 学期分期授课，7～8 学期自学，总学分 2"
+  },
+  {
+   "name": "形势与政策（五）",
+   "category": "通识必修",
+   "credits": 0.3,
+   "hours": {
+    "theory": 6,
+    "lab": 0,
+    "practice": 0,
+    "total": 6
+   },
+   "weeks": "6-10（双周）",
+   "semester": 5,
+   "page": 276,
+   "aliases": [],
+   "required": true,
+   "default_selected": false,
+   "note": "形势与政策 1～6 学期分期授课，7～8 学期自学，总学分 2"
+  },
+  {
+   "name": "形势与政策（六）",
+   "category": "通识必修",
+   "credits": 0.3,
+   "hours": {
+    "theory": 6,
+    "lab": 0,
+    "practice": 0,
+    "total": 6
+   },
+   "weeks": "6-10（双周）",
+   "semester": 6,
+   "page": 276,
+   "aliases": [],
+   "required": true,
+   "default_selected": false,
+   "note": "形势与政策 1～6 学期分期授课，7～8 学期自学，总学分 2"
+  },
+  {
+   "name": "就业指导实务与训练",
+   "category": "通识必修",
+   "credits": 1.0,
+   "hours": {
+    "theory": 8,
+    "lab": 8,
+    "practice": 0,
+    "total": 16
+   },
+   "weeks": "1-16",
+   "semester": 6,
+   "page": 276,
+   "aliases": [],
+   "required": true,
+   "default_selected": false
+  },
+  {
+   "name": "计算机组成原理",
+   "category": "专业必修",
+   "credits": 4.0,
+   "hours": {
+    "theory": 64,
+    "lab": 0,
+    "practice": 0,
+    "total": 64
+   },
+   "weeks": "1-16",
+   "semester": 4,
+   "page": 276,
+   "aliases": [],
+   "required": true,
+   "default_selected": false
+  },
+  {
+   "name": "计算机组成原理实验",
+   "category": "专业必修",
+   "credits": 1.0,
+   "hours": {
+    "theory": 0,
+    "lab": 32,
+    "practice": 0,
+    "total": 32
+   },
+   "weeks": "1-16",
+   "semester": 4,
+   "page": 276,
+   "aliases": [],
+   "required": true,
+   "default_selected": false
+  },
+  {
+   "name": "数据库概论",
+   "category": "专业必修",
+   "credits": 2.5,
+   "hours": {
+    "theory": 40,
+    "lab": 0,
+    "practice": 0,
+    "total": 40
+   },
+   "weeks": "1-16",
+   "semester": 4,
+   "page": 276,
+   "aliases": [],
+   "required": true,
+   "default_selected": false
+  },
+  {
+   "name": "数据库概论实验",
+   "category": "专业必修",
+   "credits": 1.0,
+   "hours": {
+    "theory": 0,
+    "lab": 32,
+    "practice": 0,
+    "total": 32
+   },
+   "weeks": "1-16",
+   "semester": 4,
+   "page": 276,
+   "aliases": [],
+   "required": true,
+   "default_selected": false
+  },
+  {
+   "name": "算法分析与设计",
+   "category": "专业必修",
+   "credits": 3.0,
+   "hours": {
+    "theory": 32,
+    "lab": 16,
+    "practice": 0,
+    "total": 48
+   },
+   "weeks": "1-16",
+   "semester": 5,
+   "page": 276,
+   "aliases": [],
+   "required": true,
+   "default_selected": false
+  },
+  {
+   "name": "操作系统",
+   "category": "专业必修",
+   "credits": 4.0,
+   "hours": {
+    "theory": 64,
+    "lab": 0,
+    "practice": 0,
+    "total": 64
+   },
+   "weeks": "1-16",
+   "semester": 5,
+   "page": 276,
+   "aliases": [],
+   "required": true,
+   "default_selected": false
+  },
+  {
+   "name": "操作系统课程设计",
+   "category": "专业必修",
+   "credits": 0.5,
+   "hours": {
+    "theory": 0,
+    "lab": 16,
+    "practice": 0,
+    "total": 16
+   },
+   "weeks": "9-16",
+   "semester": 5,
+   "page": 276,
+   "aliases": [],
+   "required": true,
+   "default_selected": false
+  },
+  {
+   "name": "软件工程",
+   "category": "专业必修",
+   "credits": 2.0,
+   "hours": {
+    "theory": 32,
+    "lab": 0,
+    "practice": 0,
+    "total": 32
+   },
+   "weeks": "1-16",
+   "semester": 6,
+   "page": 276,
+   "aliases": [],
+   "required": true,
+   "default_selected": false
+  },
+  {
+   "name": "WEB 应用开发技术",
+   "category": "专业选修",
+   "credits": 3.0,
+   "hours": {
+    "theory": 16,
+    "lab": 32,
+    "practice": 0,
+    "total": 48
+   },
+   "weeks": "1-16",
+   "semester": 4,
+   "page": 276,
+   "aliases": [],
+   "required": false,
+   "default_selected": false
+  },
+  {
+   "name": "数据分析与可视化",
+   "category": "专业选修",
+   "credits": 3.0,
+   "hours": {
+    "theory": 32,
+    "lab": 16,
+    "practice": 0,
+    "total": 48
+   },
+   "weeks": "1-16",
+   "semester": 4,
+   "page": 276,
+   "aliases": [],
+   "required": false,
+   "default_selected": false
+  },
+  {
+   "name": "机器学习",
+   "category": "专业选修",
+   "credits": 3.0,
+   "hours": {
+    "theory": 32,
+    "lab": 16,
+    "practice": 0,
+    "total": 48
+   },
+   "weeks": "1-16",
+   "semester": 4,
+   "page": 276,
+   "aliases": [],
+   "required": false,
+   "default_selected": false
+  },
+  {
+   "name": "单片机应用技术",
+   "category": "专业选修",
+   "credits": 3.0,
+   "hours": {
+    "theory": 32,
+    "lab": 16,
+    "practice": 0,
+    "total": 48
+   },
+   "weeks": "1-16",
+   "semester": 4,
+   "page": 276,
+   "aliases": [],
+   "required": false,
+   "default_selected": false
+  },
+  {
+   "name": "并行计算技术",
+   "category": "专业选修",
+   "credits": 2.5,
+   "hours": {
+    "theory": 32,
+    "lab": 8,
+    "practice": 0,
+    "total": 40
+   },
+   "weeks": "1-16",
+   "semester": 5,
+   "page": 276,
+   "aliases": [],
+   "required": false,
+   "default_selected": false
+  },
+  {
+   "name": "移动终端应用开发",
+   "category": "专业选修",
+   "credits": 3.0,
+   "hours": {
+    "theory": 32,
+    "lab": 16,
+    "practice": 0,
+    "total": 48
+   },
+   "weeks": "1-16",
+   "semester": 5,
+   "page": 277,
+   "aliases": [],
+   "required": false,
+   "default_selected": false
+  },
+  {
+   "name": "大数据原理与应用",
+   "category": "专业选修",
+   "credits": 3.0,
+   "hours": {
+    "theory": 32,
+    "lab": 16,
+    "practice": 0,
+    "total": 48
+   },
+   "weeks": "1-16",
+   "semester": 5,
+   "page": 277,
+   "aliases": [],
+   "required": false,
+   "default_selected": false
+  },
+  {
+   "name": "计算机视觉",
+   "category": "专业选修",
+   "credits": 3.0,
+   "hours": {
+    "theory": 32,
+    "lab": 16,
+    "practice": 0,
+    "total": 48
+   },
+   "weeks": "1-16",
+   "semester": 5,
+   "page": 277,
+   "aliases": [],
+   "required": false,
+   "default_selected": false
+  },
+  {
+   "name": "嵌入式应用开发",
+   "category": "专业选修",
+   "credits": 3.0,
+   "hours": {
+    "theory": 32,
+    "lab": 16,
+    "practice": 0,
+    "total": 48
+   },
+   "weeks": "1-16",
+   "semester": 5,
+   "page": 277,
+   "aliases": [],
+   "required": false,
+   "default_selected": false
+  },
+  {
+   "name": "计算机图形学与应用",
+   "category": "专业选修",
+   "credits": 3.0,
+   "hours": {
+    "theory": 32,
+    "lab": 16,
+    "practice": 0,
+    "total": 48
+   },
+   "weeks": "1-16",
+   "semester": 5,
+   "page": 277,
+   "aliases": [],
+   "required": false,
+   "default_selected": false
+  },
+  {
+   "name": "语言文字与信息处理",
+   "category": "专业选修",
+   "credits": 2.5,
+   "hours": {
+    "theory": 8,
+    "lab": 32,
+    "practice": 0,
+    "total": 40
+   },
+   "weeks": "1-16",
+   "semester": 5,
+   "page": 277,
+   "aliases": [],
+   "required": false,
+   "default_selected": false
+  },
+  {
+   "name": "专业英语（计算机科学）",
+   "category": "专业选修",
+   "credits": 2.0,
+   "hours": {
+    "theory": 32,
+    "lab": 0,
+    "practice": 0,
+    "total": 32
+   },
+   "weeks": "1-16",
+   "semester": 6,
+   "page": 277,
+   "aliases": [],
+   "required": false,
+   "default_selected": false
+  },
+  {
+   "name": "人工智能",
+   "category": "专业选修",
+   "credits": 3.0,
+   "hours": {
+    "theory": 32,
+    "lab": 16,
+    "practice": 0,
+    "total": 48
+   },
+   "weeks": "1-16",
+   "semester": 6,
+   "page": 277,
+   "aliases": [],
+   "required": false,
+   "default_selected": false
+  },
+  {
+   "name": "计算智能",
+   "category": "专业选修",
+   "credits": 2.0,
+   "hours": {
+    "theory": 32,
+    "lab": 0,
+    "practice": 0,
+    "total": 32
+   },
+   "weeks": "1-16",
+   "semester": 6,
+   "page": 277,
+   "aliases": [],
+   "required": false,
+   "default_selected": false
+  },
+  {
+   "name": "计算机系统结构",
+   "category": "专业选修",
+   "credits": 2.0,
+   "hours": {
+    "theory": 32,
+    "lab": 0,
+    "practice": 0,
+    "total": 32
+   },
+   "weeks": "1-16",
+   "semester": 6,
+   "page": 277,
+   "aliases": [],
+   "required": false,
+   "default_selected": false
+  },
+  {
+   "name": "FPGA 应用开发",
+   "category": "专业选修",
+   "credits": 3.0,
+   "hours": {
+    "theory": 32,
+    "lab": 16,
+    "practice": 0,
+    "total": 48
+   },
+   "weeks": "1-16",
+   "semester": 6,
+   "page": 277,
+   "aliases": [],
+   "required": false,
+   "default_selected": false
+  },
+  {
+   "name": "编译原理",
+   "category": "专业选修",
+   "credits": 3.0,
+   "hours": {
+    "theory": 48,
+    "lab": 0,
+    "practice": 0,
+    "total": 48
+   },
+   "weeks": "1-16",
+   "semester": 6,
+   "page": 277,
+   "aliases": [],
+   "required": false,
+   "default_selected": false
+  },
+  {
+   "name": "人机交互",
+   "category": "专业选修",
+   "credits": 3.0,
+   "hours": {
+    "theory": 32,
+    "lab": 16,
+    "practice": 0,
+    "total": 48
+   },
+   "weeks": "1-16",
+   "semester": 6,
+   "page": 277,
+   "aliases": [],
+   "required": false,
+   "default_selected": false
+  },
+  {
+   "name": "科技论文写作",
+   "category": "专业选修",
+   "credits": 1.0,
+   "hours": {
+    "theory": 16,
+    "lab": 0,
+    "practice": 0,
+    "total": 16
+   },
+   "weeks": "1-8",
+   "semester": 7,
+   "page": 277,
+   "aliases": [],
+   "required": false,
+   "default_selected": false
+  },
+  {
+   "name": "前沿技术讲座",
+   "category": "专业选修",
+   "credits": 1.0,
+   "hours": {
+    "theory": 16,
+    "lab": 0,
+    "practice": 0,
+    "total": 16
+   },
+   "weeks": "9-16",
+   "semester": 7,
+   "page": 277,
+   "aliases": [],
+   "required": false,
+   "default_selected": false
+  },
+  {
+   "name": "毛泽东思想和中国特色社会主义理论体系概论",
+   "category": "通识必修",
+   "credits": 3.0,
+   "hours": null,
+   "weeks": "1-16",
+   "semester": 3,
+   "page": 271,
+   "aliases": [],
+   "required": true,
+   "default_selected": false
+  },
+  {
+   "name": "习近平新时代中国特色社会主义思想概论",
+   "category": "通识必修",
+   "credits": 3.0,
+   "hours": null,
+   "weeks": "1-16",
+   "semester": 4,
+   "page": 276,
+   "aliases": [],
+   "required": true,
+   "default_selected": false
+  },
+  {
+   "name": "中华民族文化资源库建设与智能处理实践",
+   "category": "专业选修",
+   "credits": 3.0,
+   "hours": null,
+   "weeks": "1-16",
+   "semester": 5,
+   "page": 276,
+   "aliases": [
+    "资源库建设与智能处理实践"
+   ],
+   "required": false,
+   "default_selected": false
+  },
+  {
+   "name": "军事技能",
+   "category": "实践必修",
+   "credits": 2.0,
+   "hours": null,
+   "weeks": "2 周",
+   "semester": 1,
+   "page": 272,
+   "aliases": [],
+   "required": true,
+   "default_selected": false
+  },
+  {
+   "name": "认知实习",
+   "category": "实践必修",
+   "credits": 0.5,
+   "hours": null,
+   "weeks": "0.5 周",
+   "semester": 1,
+   "page": 272,
+   "aliases": [],
+   "required": true,
+   "default_selected": false
+  },
+  {
+   "name": "专业课程实习（计算机科学与技术综合实践）",
+   "category": "实践必修",
+   "credits": 6.0,
+   "hours": null,
+   "weeks": "6 周",
+   "semester": 6,
+   "page": 277,
+   "aliases": [],
+   "required": true,
+   "default_selected": false
+  },
+  {
+   "name": "创新创业实践",
+   "category": "实践必修",
+   "credits": 3.0,
+   "hours": null,
+   "weeks": null,
+   "semester": 7,
+   "page": 277,
+   "aliases": [],
+   "required": true,
+   "default_selected": false
+  },
+  {
+   "name": "毕业实习",
+   "category": "实践必修",
+   "credits": 4.0,
+   "hours": null,
+   "weeks": "4 周",
+   "semester": 8,
+   "page": 277,
+   "aliases": [],
+   "required": true,
+   "default_selected": false
+  },
+  {
+   "name": "毕业论文（设计）",
+   "category": "实践必修",
+   "credits": 6.0,
+   "hours": null,
+   "weeks": "14 周",
+   "semester": 8,
+   "page": 277,
+   "aliases": [],
+   "required": true,
+   "default_selected": false
+  }
+ ]
+}
