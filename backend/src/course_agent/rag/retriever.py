@@ -68,6 +68,16 @@ class BM25Retriever:
         return [(self.chunks[i], float(scores[i])) for i in idx if scores[i] > 0]
 
 
+MODEL_FILES = ["*.json", "*.bin", "*.safetensors", "*.pt", "*.model", "*.txt"]
+
+
+def local_model(repo: str) -> str:
+    """只下载模型需要的文件（权重、分词器、配置），不拉仓库里的图片等杂项；已下载过就直接用本地缓存。"""
+    from huggingface_hub import snapshot_download
+
+    return snapshot_download(repo, allow_patterns=MODEL_FILES, ignore_patterns=["imgs/*", "onnx/*"])
+
+
 class BgeRetriever:
     name = "bge-m3+reranker"
 
@@ -75,8 +85,8 @@ class BgeRetriever:
         from FlagEmbedding import BGEM3FlagModel, FlagReranker
 
         self.chunks = chunks
-        self.model = BGEM3FlagModel("BAAI/bge-m3", use_fp16=False)
-        self.reranker = FlagReranker("BAAI/bge-reranker-v2-m3", use_fp16=False)
+        self.model = BGEM3FlagModel(local_model("BAAI/bge-m3"), use_fp16=False)
+        self.reranker = FlagReranker(local_model("BAAI/bge-reranker-v2-m3"), use_fp16=False)
         enc = self.model.encode([c.text for c in chunks], return_dense=True, return_sparse=True)
         self.dense = enc["dense_vecs"]
         self.sparse = enc["lexical_weights"]

@@ -14,6 +14,7 @@ const props = defineProps({
   limit: { type: Number, default: null },
   height: { type: Number, default: 300 },
   showElective: { type: Boolean, default: true },
+  mainLabel: { type: String, default: '必修/实践' },
 })
 const el = ref(null)
 let chart
@@ -30,7 +31,7 @@ function render() {
     itemStyle: { color, borderColor: surface, borderWidth: 1, borderRadius: last ? [4, 4, 0, 0] : 0 },
     emphasis: { focus: 'series' },
   })
-  const series = [seg('必修/实践', 'required', css('--series-1'), !props.showElective)]
+  const series = [seg(props.mainLabel, 'required', css('--series-1'), !props.showElective)]
   if (props.showElective) series.push(seg('专业选修', 'elective', css('--series-2'), true))
   // 通识选修单独一列柱子，不叠进学期学分
   series.push({

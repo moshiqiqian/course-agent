@@ -43,7 +43,7 @@
 
       <div class="card">
         <h3>每学期拿到的学分</h3>
-        <CreditChart :items="chartItems" :show-elective="false" :height="280" />
+        <CreditChart :items="chartItems" :show-elective="false" main-label="各类课程（不含通识选修）" :height="280" />
         <p class="muted">通识选修不计入每学期选课学分，单独显示。</p>
       </div>
     </template>
